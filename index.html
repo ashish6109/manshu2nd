@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CosmoCreator - Build Your Digital Empire | Courses, Communities, Webinars</title>
+    <title>CosmoCreator - Build Your Digital Empire</title>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
@@ -13,13 +13,30 @@
             box-sizing: border-box;
         }
 
+        :root {
+            --primary-gradient: linear-gradient(135deg, #00d9ff 0%, #a855f7 50%, #ec4899 100%);
+            --dark-bg: #0a0a0f;
+            --card-bg: rgba(20, 20, 35, 0.9);
+            --text-primary: #ffffff;
+            --text-secondary: #b8bcc8;
+            --border-color: rgba(255,255,255,0.1);
+        }
+
         body {
             font-family: 'Poppins', sans-serif;
-            background: linear-gradient(135deg, #0a0a0f 0%, #1a0d2e 50%, #0f0f23 100%);
-            color: #ffffff;
+            background: var(--dark-bg);
+            color: var(--text-primary);
             line-height: 1.6;
             overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
         }
+
+        /* Mobile First Typography */
+        h1 { font-size: clamp(2.2rem, 5vw, 4rem); font-weight: 800; }
+        h2 { font-size: clamp(1.8rem, 4.5vw, 3.5rem); font-weight: 800; }
+        h3 { font-size: clamp(1.3rem, 3.5vw, 2rem); font-weight: 700; }
+        p { font-size: clamp(0.95rem, 2.5vw, 1.2rem); }
 
         /* Navbar */
         .navbar {
@@ -29,9 +46,10 @@
             background: rgba(10, 10, 15, 0.98);
             backdrop-filter: blur(25px);
             z-index: 1000;
-            padding: 1.2rem 0;
-            border-bottom: 1px solid rgba(255,255,255,0.08);
+            padding: clamp(0.8rem, 2vw, 1.2rem) 0;
+            border-bottom: 1px solid var(--border-color);
             box-shadow: 0 2px 20px rgba(0,0,0,0.3);
+            transition: all 0.3s ease;
         }
 
         .nav-container {
@@ -40,32 +58,53 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            padding: 0 2rem;
+            padding: 0 clamp(1rem, 4vw, 2rem);
+            gap: 1rem;
         }
 
         .logo {
-            font-size: 2.2rem;
+            font-size: clamp(1.4rem, 4vw, 2.2rem);
             font-weight: 800;
-            background: linear-gradient(135deg, #00d9ff 0%, #a855f7 50%, #ec4899 100%);
+            background: var(--primary-gradient);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             background-clip: text;
         }
 
+        /* Mobile Menu Toggle */
+        .mobile-menu-toggle {
+            display: none;
+            flex-direction: column;
+            width: 30px;
+            height: 25px;
+            cursor: pointer;
+            gap: 4px;
+        }
+
+        .mobile-menu-toggle span {
+            width: 100%;
+            height: 3px;
+            background: #00d9ff;
+            border-radius: 3px;
+            transition: all 0.3s ease;
+            transform-origin: center;
+        }
+
         .nav-menu {
             display: flex;
             list-style: none;
-            gap: 2.5rem;
+            gap: clamp(1rem, 3vw, 2.5rem);
             align-items: center;
         }
 
         .nav-menu a {
-            color: #b8bcc8;
+            color: var(--text-secondary);
             text-decoration: none;
             font-weight: 500;
-            font-size: 1rem;
+            font-size: clamp(0.85rem, 2vw, 1rem);
             transition: all 0.3s ease;
             position: relative;
+            padding: 0.5rem 0;
         }
 
         .nav-menu a:hover, .nav-menu a.active {
@@ -77,10 +116,11 @@
             position: absolute;
             width: 0;
             height: 2px;
-            bottom: -8px;
-            left: 0;
-            background: linear-gradient(135deg, #00d9ff, #a855f7);
-            transition: width 0.3s ease;
+            bottom: 0;
+            left: 50%;
+            background: var(--primary-gradient);
+            transition: all 0.3s ease;
+            transform: translateX(-50%);
         }
 
         .nav-menu a:hover::after, .nav-menu a.active::after {
@@ -89,20 +129,22 @@
 
         .auth-buttons {
             display: flex;
-            gap: 1.2rem;
+            gap: clamp(0.5rem, 2vw, 1.2rem);
             align-items: center;
         }
 
         .login-btn {
-            color: #ffffff;
-            background: rgba(255,255,255,0.1);
-            padding: 12px 24px;
-            border-radius: 30px;
+            color: var(--text-primary);
+            background: rgba(255,255,255,0.08);
+            padding: clamp(0.6rem, 2vw, 12px) clamp(1rem, 3vw, 24px);
+            border-radius: 25px;
             border: 1px solid rgba(0,217,255,0.3);
             font-weight: 500;
+            font-size: clamp(0.8rem, 2vw, 0.95rem);
             text-decoration: none;
             transition: all 0.3s ease;
             backdrop-filter: blur(10px);
+            white-space: nowrap;
         }
 
         .login-btn:hover {
@@ -112,203 +154,188 @@
         }
 
         .signup-btn {
-            background: linear-gradient(135deg, #00d9ff 0%, #a855f7 100%);
+            background: var(--primary-gradient);
             color: #000;
-            padding: 14px 32px;
-            border-radius: 30px;
+            padding: clamp(0.7rem, 2.5vw, 14px) clamp(1.2rem, 4vw, 32px);
+            border-radius: 25px;
             font-weight: 600;
+            font-size: clamp(0.8rem, 2vw, 0.95rem);
             text-decoration: none;
             transition: all 0.3s ease;
-            font-size: 0.95rem;
-            box-shadow: 0 8px 25px rgba(0,217,255,0.4);
+            box-shadow: 0 6px 20px rgba(0,217,255,0.4);
+            white-space: nowrap;
         }
 
         .signup-btn:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 15px 35px rgba(0,217,255,0.6);
+            transform: translateY(-2px);
+            box-shadow: 0 12px 30px rgba(0,217,255,0.6);
         }
 
         /* Hero */
         .hero {
             min-height: 100vh;
             display: flex;
+            flex-direction: column;
             align-items: center;
+            justify-content: center;
             max-width: 1400px;
             margin: 0 auto;
-            padding: 0 2rem;
-            gap: 6rem;
-            position: relative;
-        }
-
-        .hero::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><radialGradient id="a" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="%2300d9ff" stop-opacity="0.1"/><stop offset="100%" stop-color="%23a855f7" stop-opacity="0"/></radialGradient></defs><circle cx="20" cy="20" r="2" fill="url(%23a)" opacity="0.6"/><circle cx="80" cy="40" r="1.5" fill="url(%23a)" opacity="0.4"/><circle cx="50" cy="80" r="1" fill="url(%23a)" opacity="0.3"/></svg>');
-            pointer-events: none;
-            z-index: 1;
-        }
-
-        .hero-content {
-            flex: 1;
-            position: relative;
-            z-index: 2;
-        }
-
-        .hero-badge {
-            display: inline-flex;
-            background: linear-gradient(135deg, rgba(0,217,255,0.2), rgba(168,85,247,0.2));
-            backdrop-filter: blur(15px);
-            padding: 10px 24px;
-            border-radius: 50px;
-            border: 1px solid rgba(0,217,255,0.4);
-            font-size: 0.9rem;
-            font-weight: 600;
-            margin-bottom: 2.5rem;
-            color: #00d9ff;
-            box-shadow: 0 4px 15px rgba(0,217,255,0.2);
-        }
-
-        .hero h1 {
-            font-size: 5rem;
-            font-weight: 800;
-            line-height: 1.1;
-            margin-bottom: 2rem;
-            background: linear-gradient(135deg, #ffffff 0%, #00d9ff 40%, #a855f7 70%, #ec4899 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-        }
-
-        .hero p {
-            font-size: 1.4rem;
-            color: #b8bcc8;
-            margin-bottom: 3.5rem;
-            max-width: 600px;
-            line-height: 1.7;
-        }
-
-        .hero-buttons {
-            display: flex;
-            gap: 1.5rem;
-            flex-wrap: wrap;
-            align-items: center;
-            margin-bottom: 4rem;
-        }
-
-        .btn-primary {
-            background: linear-gradient(135deg, #00d9ff 0%, #a855f7 50%, #ec4899 100%);
-            color: #000;
-            padding: 22px 45px;
-            border: none;
-            border-radius: 50px;
-            font-size: 1.15rem;
-            font-weight: 700;
-            cursor: pointer;
-            transition: all 0.4s ease;
-            text-decoration: none;
-            display: inline-flex;
-            align-items: center;
-            gap: 1rem;
-            box-shadow: 0 12px 40px rgba(0,217,255,0.4);
+            padding: clamp(2rem, 8vw, 2rem) clamp(1rem, 4vw, 2rem);
+            gap: clamp(2rem, 6vw, 6rem);
             position: relative;
             overflow: hidden;
         }
 
-        .btn-primary::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: -100%;
-            width: 100%;
-            height: 100%;
-            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
-            transition: left 0.5s;
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(0,217,255,0.15);
+            backdrop-filter: blur(15px);
+            padding: clamp(0.5rem, 2vw, 10px) clamp(1rem, 3vw, 24px);
+            border-radius: 50px;
+            border: 1px solid rgba(0,217,255,0.4);
+            font-size: clamp(0.75rem, 2vw, 0.9rem);
+            font-weight: 600;
+            margin-bottom: clamp(1rem, 4vw, 2.5rem);
+            color: #00d9ff;
+            animation: pulse 2s infinite;
+            box-shadow: 0 4px 15px rgba(0,217,255,0.2);
         }
 
-        .btn-primary:hover::before {
-            left: 100%;
+        @keyframes pulse {
+            0%, 100% { box-shadow: 0 4px 15px rgba(0,217,255,0.2); }
+            50% { box-shadow: 0 4px 25px rgba(0,217,255,0.4); }
+        }
+
+        .hero-content {
+            text-align: center;
+            flex: 1;
+            max-width: 100%;
+        }
+
+        .hero h1 {
+            margin-bottom: clamp(1.5rem, 4vw, 2rem);
+            background: var(--primary-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: slideInUp 1s ease-out;
+        }
+
+        .hero p {
+            color: var(--text-secondary);
+            margin-bottom: clamp(2rem, 6vw, 3.5rem);
+            max-width: 650px;
+            margin-left: auto;
+            margin-right: auto;
+            animation: slideInUp 1s ease-out 0.2s both;
+        }
+
+        @keyframes slideInUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero-buttons {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: clamp(1rem, 3vw, 1.5rem);
+            margin-bottom: clamp(2rem, 6vw, 4rem);
+            animation: slideInUp 1s ease-out 0.4s both;
+        }
+
+        .btn-primary, .btn-outline {
+            display: inline-flex;
+            align-items: center;
+            gap: clamp(0.5rem, 1.5vw, 1rem);
+            padding: clamp(1rem, 3vw, 22px) clamp(1.5rem, 4vw, 45px);
+            border-radius: 50px;
+            font-weight: 700;
+            text-decoration: none;
+            transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            cursor: pointer;
+            font-size: clamp(0.9rem, 2.2vw, 1.15rem);
+            min-height: 56px;
+            white-space: nowrap;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-primary {
+            background: var(--primary-gradient);
+            color: #000;
+            box-shadow: 0 8px 25px rgba(0,217,255,0.4);
         }
 
         .btn-primary:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 25px 50px rgba(0,217,255,0.6);
+            transform: translateY(-4px) scale(1.02);
+            box-shadow: 0 20px 40px rgba(0,217,255,0.6);
         }
 
         .btn-outline {
             background: transparent;
-            color: #ffffff;
+            color: var(--text-primary);
             border: 2px solid rgba(0,217,255,0.6);
-            padding: 20px 40px;
-            border-radius: 50px;
-            font-weight: 600;
-            transition: all 0.4s ease;
-            text-decoration: none;
             backdrop-filter: blur(10px);
         }
 
         .btn-outline:hover {
-            background: linear-gradient(135deg, #00d9ff, #a855f7);
+            background: var(--primary-gradient);
             color: #000;
-            transform: translateY(-3px);
+            transform: translateY(-3px) scale(1.02);
             box-shadow: 0 20px 40px rgba(0,217,255,0.4);
         }
 
         .features-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-            gap: 2rem;
-            margin-top: 3rem;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: clamp(1rem, 3vw, 2rem);
+            margin-top: clamp(2rem, 5vw, 3rem);
+            animation: slideInUp 1s ease-out 0.6s both;
         }
 
         .feature-item {
             display: flex;
             align-items: center;
-            gap: 1rem;
-            padding: 1.5rem;
+            gap: clamp(0.75rem, 2vw, 1rem);
+            padding: clamp(1rem, 3vw, 1.5rem);
             background: rgba(255,255,255,0.05);
             border-radius: 16px;
             border: 1px solid rgba(0,217,255,0.2);
             transition: all 0.3s ease;
+            transform: translateX(0);
         }
 
         .feature-item:hover {
             background: rgba(0,217,255,0.1);
-            transform: translateX(10px);
+            transform: translateX(12px);
+            box-shadow: 0 10px 30px rgba(0,217,255,0.2);
         }
 
         .feature-icon {
-            width: 50px;
-            height: 50px;
-            background: linear-gradient(135deg, #00d9ff, #a855f7);
+            width: clamp(40px, 8vw, 50px);
+            height: clamp(40px, 8vw, 50px);
+            background: var(--primary-gradient);
             border-radius: 12px;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 1.2rem;
+            font-size: clamp(1rem, 3vw, 1.2rem);
             flex-shrink: 0;
+            box-shadow: 0 6px 20px rgba(0,217,255,0.3);
         }
 
-        .hero-image {
-            flex: 1;
-            position: relative;
-            z-index: 2;
-        }
-
-        .hero-mockup {
-            width: 100%;
-            max-width: 600px;
-            filter: drop-shadow(0 60px 120px rgba(0,0,0,0.8));
-            animation: float 7s ease-in-out infinite;
-            border-radius: 24px;
-        }
-
-        /* Main Sections */
+        /* Sections */
         .section {
-            padding: 140px 2rem;
+            padding: clamp(80px, 15vw, 140px) clamp(1rem, 4vw, 2rem);
         }
 
         .container {
@@ -318,43 +345,58 @@
 
         .section-header {
             text-align: center;
-            margin-bottom: 6rem;
+            margin-bottom: clamp(3rem, 8vw, 6rem);
         }
 
         .section-title {
-            font-size: 4rem;
-            font-weight: 800;
-            background: linear-gradient(135deg, #ffffff 0%, #00d9ff 60%, #a855f7 100%);
+            margin-bottom: clamp(1rem, 3vw, 1.5rem);
+            background: var(--primary-gradient);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             background-clip: text;
-            margin-bottom: 1.5rem;
         }
 
         .section-subtitle {
-            color: #b8bcc8;
-            font-size: 1.35rem;
+            color: var(--text-secondary);
             max-width: 700px;
             margin: 0 auto;
             line-height: 1.7;
         }
 
-        /* Products Grid - CreatorFeed Style */
+        /* Products Grid */
         .products-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
-            gap: 3rem;
+            grid-template-columns: repeat(auto-fit, minmax(clamp(320px, 90vw, 380px), 1fr));
+            gap: clamp(2rem, 5vw, 3rem);
         }
 
         .product-card {
-            background: rgba(20, 20, 35, 0.8);
-            border: 1px solid rgba(255,255,255,0.1);
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
             border-radius: 24px;
-            padding: 3rem;
-            transition: all 0.4s ease;
+            padding: clamp(2rem, 6vw, 3rem);
+            transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
             position: relative;
             overflow: hidden;
             backdrop-filter: blur(20px);
+            animation: cardSlideIn 0.8s ease-out forwards;
+            opacity: 0;
+        }
+
+        .product-card:nth-child(1) { animation-delay: 0.1s; }
+        .product-card:nth-child(2) { animation-delay: 0.2s; }
+        .product-card:nth-child(3) { animation-delay: 0.3s; }
+        .product-card:nth-child(4) { animation-delay: 0.4s; }
+
+        @keyframes cardSlideIn {
+            from {
+                opacity: 0;
+                transform: translateY(50px) scale(0.95);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
         }
 
         .product-card::before {
@@ -364,186 +406,211 @@
             left: 0;
             right: 0;
             height: 5px;
-            background: linear-gradient(135deg, #00d9ff, #a855f7, #ec4899);
+            background: var(--primary-gradient);
         }
 
         .product-card:hover {
-            transform: translateY(-15px);
+            transform: translateY(-12px) scale(1.02);
             border-color: rgba(0,217,255,0.4);
-            box-shadow: 0 40px 80px rgba(0,217,255,0.2);
+            box-shadow: 0 30px 60px rgba(0,217,255,0.25);
         }
 
         .product-icon {
-            width: 90px;
-            height: 90px;
-            background: linear-gradient(135deg, #00d9ff, #a855f7);
+            width: clamp(70px, 12vw, 90px);
+            height: clamp(70px, 12vw, 90px);
+            background: var(--primary-gradient);
             border-radius: 20px;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 2.5rem;
-            margin-bottom: 2rem;
-            box-shadow: 0 10px 30px rgba(0,217,255,0.3);
+            font-size: clamp(1.8rem, 5vw, 2.5rem);
+            margin: 0 auto 1.5rem;
+            box-shadow: 0 10px 30px rgba(0,217,255,0.4);
+            animation: iconBounce 2s infinite;
+        }
+
+        @keyframes iconBounce {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
         }
 
         .product-card h3 {
-            font-size: 2rem;
+            font-size: clamp(1.4rem, 4vw, 2rem);
             font-weight: 700;
-            margin-bottom: 1.5rem;
-            background: linear-gradient(135deg, #ffffff, #00d9ff);
+            margin-bottom: clamp(1rem, 3vw, 1.5rem);
+            text-align: center;
+            background: linear-gradient(135deg, var(--text-primary), #00d9ff);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
         }
 
         .product-card p {
-            color: #b8bcc8;
-            font-size: 1.1rem;
-            margin-bottom: 2rem;
-            line-height: 1.7;
+            color: var(--text-secondary);
+            margin-bottom: clamp(1.5rem, 4vw, 2rem);
+            text-align: center;
+            line-height: 1.6;
         }
 
         .product-features {
             list-style: none;
-            margin-bottom: 2.5rem;
+            margin-bottom: clamp(2rem, 5vw, 2.5rem);
         }
 
         .product-features li {
             display: flex;
             align-items: center;
-            gap: 0.75rem;
-            padding: 0.75rem 0;
-            color: #b8bcc8;
-            font-size: 1rem;
+            gap: clamp(0.5rem, 1.5vw, 0.75rem);
+            padding: clamp(0.75rem, 2vw, 0.75rem) 0;
+            color: var(--text-secondary);
+            font-size: clamp(0.95rem, 2.5vw, 1rem);
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .product-features li:last-child {
+            border-bottom: none;
         }
 
         .product-features i {
             color: #00d9ff;
-            width: 22px;
-            font-size: 1.1rem;
+            width: clamp(18px, 4vw, 22px);
+            font-size: clamp(1rem, 2.5vw, 1.1rem);
+            flex-shrink: 0;
         }
 
         .product-cta {
             width: 100%;
-            background: linear-gradient(135deg, #00d9ff, #a855f7);
+            background: var(--primary-gradient);
             color: #000;
-            padding: 16px 30px;
+            padding: clamp(1rem, 3vw, 16px) clamp(1.5rem, 4vw, 30px);
             border-radius: 50px;
-            font-size: 1.1rem;
+            font-size: clamp(0.95rem, 2.5vw, 1.1rem);
             font-weight: 600;
             text-decoration: none;
             text-align: center;
             transition: all 0.3s ease;
             display: block;
+            animation: buttonPulse 2s infinite;
         }
 
         .product-cta:hover {
-            transform: translateY(-2px);
+            transform: translateY(-3px) scale(1.02);
             box-shadow: 0 15px 35px rgba(0,217,255,0.5);
+        }
+
+        @keyframes buttonPulse {
+            0%, 100% { box-shadow: 0 4px 15px rgba(0,217,255,0.3); }
+            50% { box-shadow: 0 8px 25px rgba(0,217,255,0.5); }
+        }
+
+        /* Stats */
+        .stats-section {
+            padding: clamp(60px, 12vw, 100px) clamp(1rem, 4vw, 2rem);
+            background: rgba(0,0,0,0.4);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: clamp(1.5rem, 4vw, 3rem);
+            text-align: center;
+            place-items: center;
+        }
+
+        .stat-number {
+            font-size: clamp(2.2rem, 8vw, 4rem);
+            font-weight: 800;
+            background: var(--primary-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: block;
+            margin-bottom: clamp(0.5rem, 2vw, 0.5rem);
+            animation: countUp 2s ease-out;
+        }
+
+        .stat-label {
+            color: var(--text-secondary);
+            font-size: clamp(1rem, 2.5vw, 1.2rem);
+            font-weight: 500;
         }
 
         /* Pricing */
         .pricing-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
-            gap: 3rem;
-            margin-top: 6rem;
+            grid-template-columns: repeat(auto-fit, minmax(clamp(340px, 95vw, 400px), 1fr));
+            gap: clamp(2rem, 5vw, 3rem);
+            margin-top: clamp(4rem, 10vw, 6rem);
         }
 
         .price-card {
-            background: rgba(20, 20, 35, 0.9);
-            border: 2px solid rgba(255,255,255,0.1);
+            background: var(--card-bg);
+            border: 2px solid var(--border-color);
             border-radius: 28px;
-            padding: 4rem 3rem;
+            padding: clamp(2.5rem, 7vw, 4rem) clamp(2rem, 5vw, 3rem);
             text-align: center;
-            transition: all 0.4s ease;
+            transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
             position: relative;
             backdrop-filter: blur(25px);
         }
 
         .price-card.most-popular {
             border-color: rgba(0,217,255,0.5);
-            transform: scale(1.05);
-            background: linear-gradient(135deg, rgba(0,217,255,0.08), rgba(168,85,247,0.08));
+            transform: scale(1.03);
+            background: linear-gradient(135deg, rgba(0,217,255,0.1), rgba(168,85,247,0.1));
         }
 
         .price-card:hover {
             border-color: rgba(0,217,255,0.4);
-            transform: translateY(-10px);
+            transform: translateY(-8px) scale(1.01);
         }
 
         .price-badge {
             position: absolute;
-            top: 25px;
-            right: 25px;
-            background: linear-gradient(135deg, #00d9ff, #a855f7);
+            top: clamp(1rem, 3vw, 25px);
+            right: clamp(1rem, 3vw, 25px);
+            background: var(--primary-gradient);
             color: #000;
-            padding: 8px 16px;
-            border-radius: 25px;
-            font-size: 0.85rem;
+            padding: clamp(0.4rem, 1.5vw, 8px) clamp(0.8rem, 2vw, 16px);
+            border-radius: 20px;
+            font-size: clamp(0.75rem, 2vw, 0.85rem);
             font-weight: 700;
+            animation: badgeBounce 2s infinite;
+        }
+
+        @keyframes badgeBounce {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
         }
 
         .price-header h3 {
-            font-size: 1.8rem;
+            font-size: clamp(1.3rem, 3.5vw, 1.8rem);
             font-weight: 700;
-            margin-bottom: 1rem;
+            margin-bottom: clamp(0.75rem, 2vw, 1rem);
         }
 
         .price-value {
-            font-size: 4rem;
+            font-size: clamp(2.5rem, 9vw, 4rem);
             font-weight: 800;
-            background: linear-gradient(135deg, #00d9ff, #a855f7);
+            background: var(--primary-gradient);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
-            margin-bottom: 0.5rem;
+            margin-bottom: clamp(0.25rem, 1vw, 0.5rem);
         }
 
         .price-period {
-            color: #b8bcc8;
-            font-size: 1.2rem;
-        }
-
-        /* Stats */
-        .stats-section {
-            padding: 100px 2rem;
-            background: rgba(0,0,0,0.3);
-        }
-
-        .stats-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 3rem;
-            text-align: center;
-        }
-
-        .stat-number {
-            font-size: 4rem;
-            font-weight: 800;
-            background: linear-gradient(135deg, #00d9ff, #a855f7);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            display: block;
-            margin-bottom: 0.5rem;
-        }
-
-        .stat-label {
-            color: #b8bcc8;
-            font-size: 1.2rem;
-            font-weight: 500;
+            color: var(--text-secondary);
+            font-size: clamp(1rem, 2.5vw, 1.2rem);
         }
 
         /* CTA */
         .cta-hero {
-            padding: 140px 2rem;
+            padding: clamp(80px, 15vw, 140px) clamp(1rem, 4vw, 2rem);
             text-align: center;
-            background: linear-gradient(135deg, #1a0d2e 0%, #0a0a0f 70%);
+            background: linear-gradient(135deg, rgba(26,13,46,0.8) 0%, var(--dark-bg) 70%);
         }
 
         .cta-hero h2 {
-            font-size: 3.5rem;
-            font-weight: 800;
-            margin-bottom: 2rem;
-            background: linear-gradient(135deg, #ffffff, #00d9ff);
+            margin-bottom: clamp(1.5rem, 4vw, 2rem);
+            background: linear-gradient(135deg, var(--text-primary), #00d9ff);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
         }
@@ -551,123 +618,191 @@
         /* Footer */
         .footer {
             background: #000;
-            padding: 6rem 2rem 3rem;
-            border-top: 1px solid rgba(255,255,255,0.08);
+            padding: clamp(4rem, 10vw, 6rem) clamp(1rem, 4vw, 2rem) clamp(2rem, 5vw, 3rem);
+            border-top: 1px solid var(--border-color);
         }
 
         .footer-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 4rem;
-            max-width: 1400px;
-            margin: 0 auto 4rem;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: clamp(2rem, 5vw, 4rem);
+            margin-bottom: clamp(2rem, 6vw, 4rem);
         }
 
         .footer h3 {
-            margin-bottom: 2rem;
-            color: #ffffff;
+            margin-bottom: clamp(1.5rem, 4vw, 2rem);
+            color: var(--text-primary);
             font-weight: 700;
-            font-size: 1.3rem;
+            font-size: clamp(1.1rem, 3vw, 1.3rem);
         }
 
         .footer a {
-            color: #b8bcc8;
+            color: var(--text-secondary);
             text-decoration: none;
             display: block;
-            margin-bottom: 1rem;
-            transition: color 0.3s;
-            font-size: 1rem;
+            margin-bottom: clamp(0.75rem, 2vw, 1rem);
+            transition: color 0.3s ease;
+            font-size: clamp(0.9rem, 2.2vw, 1rem);
         }
 
         .footer a:hover {
             color: #00d9ff;
+            transform: translateX(8px);
         }
 
         .social-links {
             display: flex;
-            gap: 1.2rem;
-            margin-top: 1.5rem;
+            gap: clamp(0.8rem, 2vw, 1.2rem);
+            margin-top: clamp(1rem, 3vw, 1.5rem);
+            flex-wrap: wrap;
         }
 
         .social-links a {
-            width: 55px;
-            height: 55px;
-            background: linear-gradient(135deg, rgba(0,217,255,0.2), rgba(168,85,247,0.2));
+            width: clamp(45px, 10vw, 55px);
+            height: clamp(45px, 10vw, 55px);
+            background: rgba(0,217,255,0.15);
             border-radius: 16px;
             display: flex;
             align-items: center;
             justify-content: center;
             transition: all 0.4s ease;
             border: 1px solid rgba(0,217,255,0.3);
+            font-size: clamp(1rem, 3vw, 1.2rem);
         }
 
         .social-links a:hover {
-            background: linear-gradient(135deg, #00d9ff, #a855f7);
-            transform: translateY(-5px) scale(1.1);
-            box-shadow: 0 15px 30px rgba(0,217,255,0.4);
+            background: var(--primary-gradient);
+            transform: translateY(-6px) scale(1.1);
+            box-shadow: 0 15px 30px rgba(0,217,255,0.5);
         }
 
         .footer-bottom {
             text-align: center;
-            padding-top: 4rem;
-            border-top: 1px solid rgba(255,255,255,0.08);
+            padding-top: clamp(2rem, 5vw, 4rem);
+            border-top: 1px solid var(--border-color);
             color: #666;
-            font-size: 0.95rem;
+            font-size: clamp(0.85rem, 2vw, 0.95rem);
         }
 
-        /* Responsive */
-        @media (max-width: 768px) {
+        /* Mobile Menu */
+        @media (max-width: 1024px) {
+            .mobile-menu-toggle {
+                display: flex;
+            }
+
             .nav-menu {
-                display: none;
-            }
-
-            .hero {
+                position: fixed;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: rgba(10, 10, 15, 0.98);
                 flex-direction: column;
-                text-align: center;
-                gap: 4rem;
+                padding: 2rem;
+                gap: 1.5rem;
+                transform: translateY(-100%);
+                opacity: 0;
+                visibility: hidden;
+                transition: all 0.4s ease;
             }
 
-            .hero h1 {
-                font-size: 3.5rem;
+            .nav-menu.active {
+                transform: translateY(0);
+                opacity: 1;
+                visibility: visible;
+                top: 100%;
+            }
+
+            .auth-buttons {
+                flex-direction: column;
+                gap: 0.75rem;
+            }
+
+            .login-btn, .signup-btn {
+                width: 100%;
+                max-width: 280px;
+                justify-content: center;
+            }
+        }
+
+        /* Tablet & Mobile Specific */
+        @media (max-width: 768px) {
+            .hero {
+                padding: clamp(3rem, 12vw, 4rem) 1.5rem;
+                gap: 2.5rem;
             }
 
             .hero-buttons {
-                flex-direction: column;
-                align-items: center;
+                width: 100%;
+                max-width: 400px;
+                margin-left: auto;
+                margin-right: auto;
             }
 
             .products-grid {
                 grid-template-columns: 1fr;
+                gap: 2rem;
             }
 
-            .section-title {
-                font-size: 2.8rem;
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .pricing-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
             }
         }
 
-        @keyframes float {
-            0%, 100% { transform: translateY(0) rotate(0deg); }
-            50% { transform: translateY(-30px) rotate(2deg); }
+        @media (max-width: 480px) {
+            .hero h1 {
+                line-height: 1.1;
+            }
+
+            .features-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
         }
 
+        /* Fade Animations */
         .fade-in {
             opacity: 0;
-            transform: translateY(60px);
-            transition: all 1s ease;
+            transform: translateY(50px);
+            transition: all 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
         }
 
         .fade-in.visible {
             opacity: 1;
             transform: translateY(0);
         }
+
+        /* Scroll Animations */
+        .scroll-reveal {
+            opacity: 0;
+            transform: translateY(40px);
+        }
+
+        .scroll-reveal.animate {
+            opacity: 1;
+            transform: translateY(0);
+            transition: all 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
     </style>
 </head>
 <body>
     <!-- Navigation -->
-    <nav class="navbar">
+    <nav class="navbar" id="navbar">
         <div class="nav-container">
             <div class="logo">CosmoCreator</div>
-            <ul class="nav-menu">
+            <div class="mobile-menu-toggle" id="mobileToggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+            <ul class="nav-menu" id="navMenu">
                 <li><a href="#home" class="active">Home</a></li>
                 <li><a href="#products">Products</a></li>
                 <li><a href="#pricing">Pricing</a></li>
@@ -684,19 +819,19 @@
     </nav>
 
     <!-- Hero Section -->
-    <section id="home" class="hero">
-        <div class="hero-content fade-in">
-            <div class="hero-badge">
-                <i class="fas fa-crown"></i> India's #1 Creator Platform
-            </div>
-            <h1>Build Your <span style="background: linear-gradient(135deg, #00d9ff, #a855f7); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">Digital Empire</span></h1>
-            <p>Create & sell online courses, monetize Telegram communities, host webinars, accept UPI payments - All in one platform. No complex tech stack needed.</p>
+    <section id="home" class="hero fade-in">
+        <div class="hero-badge">
+            <i class="fas fa-crown"></i> India's #1 Creator Platform
+        </div>
+        <div class="hero-content">
+            <h1>Build Your <span>Digital Empire</span></h1>
+            <p>Create & sell online courses, monetize Telegram communities, host webinars, accept UPI payments - All in one platform.</p>
             <div class="hero-buttons">
                 <a href="#dashboard" class="btn-primary">
                     <i class="fas fa-magic"></i> Start Free Trial
                 </a>
                 <a href="#demo" class="btn-outline">
-                    <i class="fas fa-play"></i> Watch Demo (45s)
+                    <i class="fas fa-play"></i> Watch Demo
                 </a>
             </div>
             <div class="features-grid">
@@ -718,77 +853,59 @@
                 </div>
             </div>
         </div>
-        <div class="hero-image fade-in">
-            <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&auto=format&fit=crop&w=1974&q=80" alt="Creator Dashboard" class="hero-mockup">
-        </div>
     </section>
 
-    <!-- Products Section - EXACT CreatorFeed Model -->
+    <!-- Products Section -->
     <section id="products" class="section">
         <div class="container">
             <div class="section-header fade-in">
                 <h2 class="section-title">All-in-One Creator Platform</h2>
-                <p class="section-subtitle">Everything you need to monetize your expertise - courses, communities, events & payments</p>
+                <p class="section-subtitle">Everything you need to monetize your expertise</p>
             </div>
             <div class="products-grid">
-                <div class="product-card fade-in">
-                    <div class="product-icon">
-                        <i class="fas fa-chalkboard-teacher"></i>
-                    </div>
+                <div class="product-card scroll-reveal">
+                    <div class="product-icon"><i class="fas fa-chalkboard-teacher"></i></div>
                     <h3>Online Courses</h3>
-                    <p>Build, host & sell structured video/text courses with quizzes, certificates & drip content.</p>
+                    <p>Build professional courses with video hosting, quizzes & certificates</p>
                     <ul class="product-features">
-                        <li><i class="fas fa-check"></i> Unlimited courses & students</li>
-                        <li><i class="fas fa-check"></i> Video hosting (100GB free)</li>
+                        <li><i class="fas fa-check"></i> Unlimited courses</li>
+                        <li><i class="fas fa-check"></i> 100GB video storage</li>
                         <li><i class="fas fa-check"></i> Quizzes & certificates</li>
-                        <li><i class="fas fa-check"></i> Drip content & memberships</li>
                     </ul>
-                    <a href="#courses" class="product-cta">Create Course →</a>
+                    <a href="#" class="product-cta">Create Course →</a>
                 </div>
-
-                <div class="product-card fade-in">
-                    <div class="product-icon">
-                        <i class="fab fa-telegram-plane"></i>
-                    </div>
-                    <h3>Telegram Communities</h3>
-                    <p>Monetize private Telegram groups with paid access, analytics & automation tools.</p>
+                <div class="product-card scroll-reveal">
+                    <div class="product-icon"><i class="fab fa-telegram-plane"></i></div>
+                    <h3>Telegram Groups</h3>
+                    <p>Monetize private communities with paid access & analytics</p>
                     <ul class="product-features">
                         <li><i class="fas fa-check"></i> Paid group access</li>
                         <li><i class="fas fa-check"></i> Member analytics</li>
                         <li><i class="fas fa-check"></i> Auto-join links</li>
-                        <li><i class="fas fa-check"></i> UPI payments</li>
                     </ul>
-                    <a href="#telegram" class="product-cta">Setup Group →</a>
+                    <a href="#" class="product-cta">Setup Group →</a>
                 </div>
-
-                <div class="product-card fade-in">
-                    <div class="product-icon">
-                        <i class="fas fa-video"></i>
-                    </div>
-                    <h3>Webinars & Events</h3>
-                    <p>Host live webinars, workshops & masterclasses with ticketing, attendance & recordings.</p>
+                <div class="product-card scroll-reveal">
+                    <div class="product-icon"><i class="fas fa-video"></i></div>
+                    <h3>Live Webinars</h3>
+                    <p>Host events with Zoom integration & automated ticketing</p>
                     <ul class="product-features">
                         <li><i class="fas fa-check"></i> Zoom integration</li>
-                        <li><i class="fas fa-check"></i> Automated ticketing</li>
-                        <li><i class="fas fa-check"></i> Attendance tracking</li>
-                        <li><i class="fas fa-check"></i> Session recordings</li>
+                        <li><i class="fas fa-check"></i> Ticketing system</li>
+                        <li><i class="fas fa-check"></i> Recordings</li>
                     </ul>
-                    <a href="#webinars" class="product-cta">Host Webinar →</a>
+                    <a href="#" class="product-cta">Host Webinar →</a>
                 </div>
-
-                <div class="product-card fade-in">
-                    <div class="product-icon">
-                        <i class="fas fa-credit-card"></i>
-                    </div>
-                    <h3>Payments & Checkout</h3>
-                    <p>Accept UPI, cards, wallets with instant payouts, tax compliance & global payments.</p>
+                <div class="product-card scroll-reveal">
+                    <div class="product-icon"><i class="fas fa-credit-card"></i></div>
+                    <h3>UPI Payments</h3>
+                    <p>Accept payments instantly with UPI, cards & wallets</p>
                     <ul class="product-features">
-                        <li><i class="fas fa-check"></i> UPI, Cards, Wallets</li>
-                        <li><i class="fas fa-check"></i> Instant payouts (24h)</li>
-                        <li><i class="fas fa-check"></i> GST compliance</li>
-                        <li><i class="fas fa-check"></i> Custom checkout pages</li>
+                        <li><i class="fas fa-check"></i> UPI + Cards</li>
+                        <li><i class="fas fa-check"></i> Instant payouts</li>
+                        <li><i class="fas fa-check"></i> GST ready</li>
                     </ul>
-                    <a href="#payments" class="product-cta">Setup Payments →</a>
+                    <a href="#" class="product-cta">Setup Payments →</a>
                 </div>
             </div>
         </div>
@@ -797,22 +914,22 @@
     <!-- Stats -->
     <section class="stats-section">
         <div class="container">
-            <div class="stats-grid">
-                <div class="fade-in">
+            <div class="stats-grid fade-in">
+                <div>
                     <span class="stat-number">₹50Cr+</span>
                     <div class="stat-label">Payouts Processed</div>
                 </div>
-                <div class="fade-in">
+                <div>
                     <span class="stat-number">25K+</span>
                     <div class="stat-label">Active Creators</div>
                 </div>
-                <div class="fade-in">
+                <div>
                     <span class="stat-number">1L+</span>
-                    <div class="stat-label">Students Served</div>
+                    <div class="stat-label">Students</div>
                 </div>
-                <div class="fade-in">
+                <div>
                     <span class="stat-number">99.9%</span>
-                    <div class="stat-label">Uptime Guarantee</div>
+                    <div class="stat-label">Uptime</div>
                 </div>
             </div>
         </div>
@@ -822,139 +939,111 @@
     <section id="pricing" class="section">
         <div class="container">
             <div class="section-header fade-in">
-                <h2 class="section-title">Simple Pricing for Indian Creators</h2>
-                <p class="section-subtitle">No hidden fees. Only 5% + payment gateway charges. Start free, scale unlimited.</p>
+                <h2 class="section-title">Pricing for Indian Creators</h2>
+                <p class="section-subtitle">Start free. Only 5% platform fee + payment gateway charges</p>
             </div>
             <div class="pricing-grid">
                 <div class="price-card fade-in">
-                    <div class="price-badge">FREE FOREVER</div>
+                    <div class="price-badge">FREE</div>
                     <div class="price-header">
                         <h3>Starter</h3>
-                        <div class="price-value">₹0<span class="price-period">/month</span></div>
+                        <div class="price-value">₹0<span class="price-period">/mo</span></div>
                     </div>
                     <ul class="price-features">
-                        <li><i class="fas fa-check"></i> 3 Active Courses</li>
+                        <li><i class="fas fa-check"></i> 3 Courses</li>
                         <li><i class="fas fa-check"></i> 500 Students</li>
-                        <li><i class="fas fa-check"></i> 10GB Storage</li>
-                        <li><i class="fas fa-times"></i> Telegram Groups</li>
-                        <li><i class="fas fa-times"></i> Custom Domain</li>
+                        <li><i class="fas fa-times"></i> Telegram</li>
                     </ul>
-                    <a href="#signup" class="btn-primary">Start Free</a>
+                    <a href="#" class="btn-primary">Start Free</a>
                 </div>
-
                 <div class="price-card most-popular fade-in">
-                    <div class="price-badge">🔥 MOST POPULAR</div>
+                    <div class="price-badge">PRO ⭐</div>
                     <div class="price-header">
                         <h3>Pro</h3>
-                        <div class="price-value">₹999<span class="price-period">/month</span></div>
+                        <div class="price-value">₹999<span class="price-period">/mo</span></div>
                     </div>
                     <ul class="price-features">
-                        <li><i class="fas fa-check"></i> Unlimited Courses</li>
-                        <li><i class="fas fa-check"></i> Unlimited Students</li>
-                        <li><i class="fas fa-check"></i> 500GB Storage</li>
-                        <li><i class="fas fa-check"></i> Telegram Groups</li>
+                        <li><i class="fas fa-check"></i> Unlimited Everything</li>
                         <li><i class="fas fa-check"></i> Custom Domain</li>
                         <li><i class="fas fa-check"></i> Priority Support</li>
-                        <li><i class="fas fa-check"></i> API Access</li>
                     </ul>
-                    <a href="#pro" class="btn-primary">Get Pro Plan</a>
-                </div>
-
-                <div class="price-card fade-in">
-                    <div class="price-badge">ENTERPRISE</div>
-                    <div class="price-header">
-                        <h3>Agency</h3>
-                        <div class="price-value">₹4,999<span class="price-period">/month</span></div>
-                    </div>
-                    <ul class="price-features">
-                        <li><i class="fas fa-check"></i> Everything in Pro</li>
-                        <li><i class="fas fa-check"></i> White Label</li>
-                        <li><i class="fas fa-check"></i> Team Accounts (10+)</li>
-                        <li><i class="fas fa-check"></i> Dedicated Manager</li>
-                        <li><i class="fas fa-check"></i> Custom Integrations</li>
-                    </ul>
-                    <a href="#contact" class="btn-primary">Contact Sales</a>
+                    <a href="#" class="btn-primary">Get Pro</a>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Final CTA -->
-    <section class="cta-hero">
-        <div class="container fade-in">
-            <h2>Join 25K+ Indian Creators Building ₹50Cr+ Digital Empires</h2>
-            <p>Setup your first course or Telegram group in 5 minutes. No credit card required.</p>
-            <div style="margin-top: 4rem;">
-                <a href="#dashboard" class="btn-primary" style="font-size: 1.3rem; padding: 25px 60px;">
-                    <i class="fas fa-rocket"></i> Create My Digital Empire
-                </a>
-            </div>
+    <!-- CTA -->
+    <section class="cta-hero fade-in">
+        <div class="container">
+            <h2>Join 25K+ Indian Creators</h2>
+            <p>Setup in 5 minutes. No credit card required.</p>
+            <a href="#dashboard" class="btn-primary" style="display: inline-block; max-width: 100%; margin-top: 2rem;">
+                <i class="fas fa-rocket"></i> Create My Empire
+            </a>
         </div>
     </section>
-
-    <!-- Footer -->
-    <footer class="footer">
-        <div class="footer-grid">
-            <div>
-                <h3>CosmoCreator</h3>
-                <p>India's #1 platform for creators to build digital empires with courses, communities & payments.</p>
-                <div class="social-links">
-                    <a href="#"><i class="fab fa-telegram"></i></a>
-                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
-                    <a href="#"><i class="fab fa-instagram"></i></a>
-                    <a href="#"><i class="fab fa-twitter"></i></a>
-                    <a href="#"><i class="fab fa-youtube"></i></a>
-                </div>
-            </div>
-            <div>
-                <h3>Products</h3>
-                <a href="#courses">Online Courses</a>
-                <a href="#telegram">Telegram Groups</a>
-                <a href="#webinars">Webinars</a>
-                <a href="#payments">Payments</a>
-                <a href="#templates">Link-in-Bio</a>
-            </div>
-            <div>
-                <h3>Company</h3>
-                <a href="#about">About Us</a>
-                <a href="#careers">Careers</a>
-                <a href="#blog">Blog</a>
-                <a href="#press">Press</a>
-                <a href="#contact">Contact</a>
-            </div>
-            <div>
-                <h3>Support</h3>
-                <a href="#help">Help Center</a>
-                <a href="#docs">Documentation</a>
-                <a href="#status">Status</a>
-                <a href="#privacy">Privacy Policy</a>
-                <a href="#terms">Terms of Service</a>
-            </div>
-        </div>
-        <div class="footer-bottom">
-            <p>&copy; 2024 CosmoCreator. All rights reserved. | Made in 🇮🇳 for Indian Creators</p>
-        </div>
-    </footer>
 
     <script>
-        // Smooth scrolling & nav active
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', e => {
-                e.preventDefault();
-                document.querySelector(anchor.getAttribute('href'))?.scrollIntoView({
-                    behavior: 'smooth'
-                });
+        // Mobile Menu Toggle
+        const mobileToggle = document.getElementById('mobileToggle');
+        const navMenu = document.getElementById('navMenu');
+        
+        mobileToggle.addEventListener('click', () => {
+            navMenu.classList.toggle('active');
+            mobileToggle.classList.toggle('active');
+        });
+
+        // Close mobile menu on link click
+        document.querySelectorAll('.nav-menu a').forEach(link => {
+            link.addEventListener('click', () => {
+                navMenu.classList.remove('active');
+                mobileToggle.classList.remove('active');
             });
         });
 
-        // Active nav on scroll
+        // Smooth scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', e => {
+                e.preventDefault();
+                const target = document.querySelector(anchor.getAttribute('href'));
+                target?.scrollIntoView({ behavior: 'smooth' });
+            });
+        });
+
+        // Navbar scroll effects
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            navbar.style.background = window.scrollY > 50 
+                ? 'rgba(10, 10, 15, 0.98)' 
+                : 'rgba(10, 10, 15, 0.95)';
+        });
+
+        // Intersection Observer for animations
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    
+                    // Trigger scroll animations for child elements
+                    entry.target.querySelectorAll('.scroll-reveal').forEach((el, index) => {
+                        setTimeout(() => el.classList.add('animate'), index * 150);
+                    });
+                }
+            });
+        }, { threshold: 0.15 });
+
+        // Observe all fade-in elements
+        document.querySelectorAll('.fade-in, .section').forEach(el => observer.observe(el));
+
+        // Active nav link
         window.addEventListener('scroll', () => {
             const sections = document.querySelectorAll('section[id]');
             const navLinks = document.querySelectorAll('.nav-menu a');
-            let current = 'home';
             
+            let current = 'home';
             sections.forEach(section => {
-                if (window.scrollY >= section.offsetTop - 200) {
+                if (window.scrollY >= section.offsetTop - 150) {
                     current = section.getAttribute('id');
                 }
             });
@@ -964,56 +1053,53 @@
             });
         });
 
-        // Fade animations
-        const observer = new IntersectionObserver(entries => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('visible');
-                }
-            });
-        }, { threshold: 0.1 });
-
-        document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
-
-        // Navbar scroll effect
+        // Parallax effect on hero image (if added)
         window.addEventListener('scroll', () => {
-            const navbar = document.querySelector('.navbar');
-            navbar.style.background = window.scrollY > 100 
-                ? 'rgba(10, 10, 15, 0.98)' 
-                : 'rgba(10, 10, 15, 0.95)';
+            const scrolled = window.pageYOffset;
+            const hero = document.querySelector('.hero');
+            if (hero) {
+                hero.style.transform = `translateY(${scrolled * 0.3}px)`;
+            }
         });
 
-        // Counter animation for stats
-        const animateCounters = () => {
-            const counters = document.querySelectorAll('.stat-number');
-            counters.forEach(counter => {
-                const target = parseInt(counter.textContent.replace(/[^\d]/g, ''));
-                const count = +counter.getAttribute('data-count') || target;
-                const increment = target / 100;
-                let current = 0;
-                const updateCounter = () => {
-                    if (current < count) {
-                        current += increment;
-                        counter.textContent = Math.ceil(current) + (target > 1000 ? 'K+' : '%');
-                        requestAnimationFrame(updateCounter);
-                    } else {
-                        counter.textContent = count + (target > 1000 ? 'K+' : '%');
-                    }
-                };
-                updateCounter();
+        // Button ripple effect
+        document.querySelectorAll('.btn-primary, .product-cta').forEach(btn => {
+            btn.addEventListener('click', function(e) {
+                const ripple = document.createElement('span');
+                const rect = this.getBoundingClientRect();
+                const size = Math.max(rect.width, rect.height);
+                const x = e.clientX - rect.left - size / 2;
+                const y = e.clientY - rect.top - size / 2;
+                
+                ripple.style.cssText = `
+                    position: absolute;
+                    width: ${size}px;
+                    height: ${size}px;
+                    left: ${x}px;
+                    top: ${y}px;
+                    background: rgba(255,255,255,0.6);
+                    border-radius: 50%;
+                    transform: scale(0);
+                    animation: ripple 0.6s linear;
+                    pointer-events: none;
+                `;
+                this.appendChild(ripple);
+                
+                setTimeout(() => ripple.remove(), 600);
             });
-        };
+        });
 
-        // Trigger counters when stats section visible
-        const statsObserver = new IntersectionObserver(entries => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    animateCounters();
-                    statsObserver.unobserve(entry.target);
+        // Add ripple animation
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes ripple {
+                to {
+                    transform: scale(4);
+                    opacity: 0;
                 }
-            });
-        });
-        document.querySelector('.stats-section')?.addEventListener('mouseenter', animateCounters);
+            }
+        `;
+        document.head.appendChild(style);
     </script>
 </body>
 </html>
