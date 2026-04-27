@@ -71,62 +71,6 @@
             background-clip: text;
         }
 
-        /* Mobile Menu Toggle */
-        .mobile-menu-toggle {
-            display: none;
-            flex-direction: column;
-            width: 30px;
-            height: 25px;
-            cursor: pointer;
-            gap: 4px;
-        }
-
-        .mobile-menu-toggle span {
-            width: 100%;
-            height: 3px;
-            background: #00d9ff;
-            border-radius: 3px;
-            transition: all 0.3s ease;
-            transform-origin: center;
-        }
-
-        .nav-menu {
-            display: flex;
-            list-style: none;
-            gap: clamp(1rem, 3vw, 2.5rem);
-            align-items: center;
-        }
-
-        .nav-menu a {
-            color: var(--text-secondary);
-            text-decoration: none;
-            font-weight: 500;
-            font-size: clamp(0.85rem, 2vw, 1rem);
-            transition: all 0.3s ease;
-            position: relative;
-            padding: 0.5rem 0;
-        }
-
-        .nav-menu a:hover, .nav-menu a.active {
-            color: #00d9ff;
-        }
-
-        .nav-menu a::after {
-            content: '';
-            position: absolute;
-            width: 0;
-            height: 2px;
-            bottom: 0;
-            left: 50%;
-            background: var(--primary-gradient);
-            transition: all 0.3s ease;
-            transform: translateX(-50%);
-        }
-
-        .nav-menu a:hover::after, .nav-menu a.active::after {
-            width: 100%;
-        }
-
         .auth-buttons {
             display: flex;
             gap: clamp(0.5rem, 2vw, 1.2rem);
@@ -684,46 +628,6 @@
             font-size: clamp(0.85rem, 2vw, 0.95rem);
         }
 
-        /* Mobile Menu */
-        @media (max-width: 1024px) {
-            .mobile-menu-toggle {
-                display: flex;
-            }
-
-            .nav-menu {
-                position: fixed;
-                top: 100%;
-                left: 0;
-                width: 100%;
-                background: rgba(10, 10, 15, 0.98);
-                flex-direction: column;
-                padding: 2rem;
-                gap: 1.5rem;
-                transform: translateY(-100%);
-                opacity: 0;
-                visibility: hidden;
-                transition: all 0.4s ease;
-            }
-
-            .nav-menu.active {
-                transform: translateY(0);
-                opacity: 1;
-                visibility: visible;
-                top: 100%;
-            }
-
-            .auth-buttons {
-                flex-direction: column;
-                gap: 0.75rem;
-            }
-
-            .login-btn, .signup-btn {
-                width: 100%;
-                max-width: 280px;
-                justify-content: center;
-            }
-        }
-
         /* Tablet & Mobile Specific */
         @media (max-width: 768px) {
             .hero {
@@ -797,18 +701,6 @@
     <nav class="navbar" id="navbar">
         <div class="nav-container">
             <div class="logo">CosmoCreator</div>
-            <div class="mobile-menu-toggle" id="mobileToggle">
-                <span></span>
-                <span></span>
-                <span></span>
-            </div>
-            <ul class="nav-menu" id="navMenu">
-                <li><a href="#home" class="active">Home</a></li>
-                <li><a href="#products">Products</a></li>
-                <li><a href="#pricing">Pricing</a></li>
-                <li><a href="#features">Features</a></li>
-                <li><a href="#about">About</a></li>
-            </ul>
             <div class="auth-buttons">
                 <a href="#login" class="login-btn">Login</a>
                 <a href="#dashboard" class="signup-btn">
@@ -985,21 +877,12 @@
     </section>
 
     <script>
-        // Mobile Menu Toggle
-        const mobileToggle = document.getElementById('mobileToggle');
-        const navMenu = document.getElementById('navMenu');
-        
-        mobileToggle.addEventListener('click', () => {
-            navMenu.classList.toggle('active');
-            mobileToggle.classList.toggle('active');
-        });
-
-        // Close mobile menu on link click
-        document.querySelectorAll('.nav-menu a').forEach(link => {
-            link.addEventListener('click', () => {
-                navMenu.classList.remove('active');
-                mobileToggle.classList.remove('active');
-            });
+        // Navbar scroll effects
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            navbar.style.background = window.scrollY > 50 
+                ? 'rgba(10, 10, 15, 0.98)' 
+                : 'rgba(10, 10, 15, 0.95)';
         });
 
         // Smooth scrolling
@@ -1009,14 +892,6 @@
                 const target = document.querySelector(anchor.getAttribute('href'));
                 target?.scrollIntoView({ behavior: 'smooth' });
             });
-        });
-
-        // Navbar scroll effects
-        window.addEventListener('scroll', () => {
-            const navbar = document.getElementById('navbar');
-            navbar.style.background = window.scrollY > 50 
-                ? 'rgba(10, 10, 15, 0.98)' 
-                : 'rgba(10, 10, 15, 0.95)';
         });
 
         // Intersection Observer for animations
@@ -1035,23 +910,6 @@
 
         // Observe all fade-in elements
         document.querySelectorAll('.fade-in, .section').forEach(el => observer.observe(el));
-
-        // Active nav link
-        window.addEventListener('scroll', () => {
-            const sections = document.querySelectorAll('section[id]');
-            const navLinks = document.querySelectorAll('.nav-menu a');
-            
-            let current = 'home';
-            sections.forEach(section => {
-                if (window.scrollY >= section.offsetTop - 150) {
-                    current = section.getAttribute('id');
-                }
-            });
-
-            navLinks.forEach(link => {
-                link.classList.toggle('active', link.getAttribute('href') === `#${current}`);
-            });
-        });
 
         // Parallax effect on hero image (if added)
         window.addEventListener('scroll', () => {
